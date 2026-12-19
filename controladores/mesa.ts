@@ -11,7 +11,13 @@ import {
 } from "../servicos/mesa";
 
 async function obterDadosMesas(requisicao: Request) {
-    const mesas = await listarMesas();
+    const usuarioId = requisicao.session.usuarioId;
+
+    if (!usuarioId) {
+        throw new Error("Sessão inválida. Faça login novamente.");
+    }
+
+    const mesas = await listarMesas(usuarioId);
 
     return {
         mesas,
@@ -46,7 +52,13 @@ export async function criarMesa(
     resposta: Response
 ) {
     try {
-            await cadastrarMesa(requisicao.body);
+           const usuarioId = requisicao.session.usuarioId;
+
+if (!usuarioId) {
+    throw new Error("Sessão inválida. Faça login novamente.");
+}
+
+await cadastrarMesa(usuarioId, requisicao.body);
             requisicao.session.sucesso = "Mesa cadastrada com sucesso!";
             resposta.redirect("/mesas");
     } catch (erro) {
@@ -74,7 +86,13 @@ export async function mostrarEdicaoMesa(
 ) {
     try {
         const id = String(requisicao.params.id);
-        const mesa = await buscarMesa(id);
+        const usuarioId = requisicao.session.usuarioId;
+
+if (!usuarioId) {
+    throw new Error("Sessão inválida. Faça login novamente.");
+}
+
+const mesa = await buscarMesa(id, usuarioId);
 
         resposta.render("editar-mesa", {
             mesa,
@@ -93,7 +111,13 @@ export async function editarMesa(
     try {
         const id = String(requisicao.params.id);
 
-        await atualizarMesa(id, requisicao.body);
+        const usuarioId = requisicao.session.usuarioId;
+
+if (!usuarioId) {
+    throw new Error("Sessão inválida. Faça login novamente.");
+}
+
+await atualizarMesa(id, usuarioId, requisicao.body);
 
         requisicao.session.sucesso = "Mesa atualizada com sucesso!";
         resposta.redirect("/mesas");
@@ -115,7 +139,13 @@ export async function mudarStatusMesa(
     try {
         const id = String(requisicao.params.id);
 
-        await atualizarStatusMesa(id, requisicao.body.status);
+        const usuarioId = requisicao.session.usuarioId;
+
+if (!usuarioId) {
+    throw new Error("Sessão inválida. Faça login novamente.");
+}
+
+await atualizarStatusMesa(id, usuarioId, requisicao.body.status);
 
         requisicao.session.sucesso = "Status da mesa atualizado com sucesso!";
         resposta.redirect("/mesas");
@@ -137,7 +167,13 @@ export async function removerMesa(
     try {
         const id = String(requisicao.params.id);
 
-        await excluirMesa(id);
+        const usuarioId = requisicao.session.usuarioId;
+
+if (!usuarioId) {
+    throw new Error("Sessão inválida. Faça login novamente.");
+}
+
+await excluirMesa(id, usuarioId);
 
         requisicao.session.sucesso = "Mesa excluída com sucesso!";
         resposta.redirect("/mesas");

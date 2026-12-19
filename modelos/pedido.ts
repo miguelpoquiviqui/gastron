@@ -1,4 +1,3 @@
-
 import mongoose, { Schema } from "mongoose";
 
 export interface IItemPedido {
@@ -10,6 +9,7 @@ export interface IItemPedido {
 }
 
 export interface IPedido {
+    usuarioId: mongoose.Types.ObjectId;
     mesaId: mongoose.Types.ObjectId;
     numeroMesa: number;
     itens: IItemPedido[];
@@ -51,6 +51,11 @@ const esquemaItemPedido = new Schema<IItemPedido>({
 
 // Esquema principal do pedido
 const esquemaPedido = new Schema<IPedido>({
+    usuarioId: {
+        type: Schema.Types.ObjectId,
+        ref: "Usuario",
+        required: true
+    },
     mesaId: {
         type: Schema.Types.ObjectId,
         ref: "Mesa",

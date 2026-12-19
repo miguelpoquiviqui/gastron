@@ -15,7 +15,13 @@ export async function mostrarProdutos(
     resposta: Response
 ) {
     try {
-        const produtos = await listarProdutos();
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        const produtos = await listarProdutos(usuarioId);
 
         resposta.render("produtos", {
             produtos,
@@ -39,7 +45,14 @@ export async function criarProduto(
     resposta: Response
 ) {
     try {
-        await cadastrarProduto(requisicao.body);
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        await cadastrarProduto(usuarioId, requisicao.body);
+
         requisicao.session.sucesso = "Produto cadastrado com sucesso!";
         resposta.redirect("/produtos");
     } catch (erro) {
@@ -48,7 +61,13 @@ export async function criarProduto(
             : "Não foi possível cadastrar o produto.";
 
         try {
-            const produtos = await listarProdutos();
+            const usuarioId = requisicao.session.usuarioId;
+
+            if (!usuarioId) {
+                throw new Error("Sessão inválida. Faça login novamente.");
+            }
+
+            const produtos = await listarProdutos(usuarioId);
 
             resposta.status(400).render("produtos", {
                 produtos,
@@ -74,7 +93,16 @@ export async function mostrarEdicaoProduto(
     resposta: Response
 ) {
     try {
-        const produto = await buscarProduto(String(requisicao.params.id));
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        const produto = await buscarProduto(
+            String(requisicao.params.id),
+            usuarioId
+        );
 
         resposta.render("editar-produto", {
             produto,
@@ -91,8 +119,15 @@ export async function editarProduto(
     resposta: Response
 ) {
     try {
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
         await atualizarProduto(
             String(requisicao.params.id),
+            usuarioId,
             requisicao.body
         );
 
@@ -114,10 +149,17 @@ export async function mudarDisponibilidadeProduto(
     resposta: Response
 ) {
     try {
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
         const disponivel = requisicao.body.disponivel === "true";
 
         await atualizarDisponibilidade(
             String(requisicao.params.id),
+            usuarioId,
             disponivel
         );
 
@@ -142,7 +184,16 @@ export async function removerProduto(
     resposta: Response
 ) {
     try {
-        await excluirProduto(String(requisicao.params.id));
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        await excluirProduto(
+            String(requisicao.params.id),
+            usuarioId
+        );
 
         requisicao.session.sucesso = "Produto excluído com sucesso!";
         resposta.redirect("/produtos");

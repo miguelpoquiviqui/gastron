@@ -6,18 +6,31 @@ import Mesa from "../modelos/mesa";
 import Produto from "../modelos/produto";
 import Venda from "../modelos/venda";
 
-export async function listarPedidos() {
-    return await Pedido.find()
+function validarUsuario(usuarioId: string) {
+    if (!mongoose.Types.ObjectId.isValid(usuarioId)) {
+        throw new Error("Usuário inválido.");
+    }
+}
+
+export async function listarPedidos(usuarioId: string) {
+    validarUsuario(usuarioId);
+
+    return await Pedido.find({ usuarioId })
         .sort({ criadoEm: -1 })
         .lean();
 }
 
-export async function buscarPedido(id: string) {
+export async function buscarPedido(id: string, usuarioId: string) {
+    validarUsuario(usuarioId);
+
     if (!mongoose.Types.ObjectId.isValid(id)) {
         throw new Error("Pedido inválido.");
     }
 
-    const pedido = await Pedido.findById(id).lean();
+    const pedido = await Pedido.findOne({
+        _id: id,
+        usuarioId
+    }).lean();
 
     if (!pedido) {
         throw new Error("Pedido não encontrado.");
@@ -26,12 +39,17 @@ export async function buscarPedido(id: string) {
     return pedido;
 }
 
-async function buscarPedidoDocumento(id: string) {
+async function buscarPedidoDocumento(id: string, usuarioId: string) {
+    validarUsuario(usuarioId);
+
     if (!mongoose.Types.ObjectId.isValid(id)) {
         throw new Error("Pedido inválido.");
     }
 
-    const pedido = await Pedido.findById(id);
+    const pedido = await Pedido.findOne({
+        _id: id,
+        usuarioId
+    });
 
     if (!pedido) {
         throw new Error("Pedido não encontrado.");
@@ -40,7 +58,9 @@ async function buscarPedidoDocumento(id: string) {
     return pedido;
 }
 
-export async function cadastrarPedido(dados: any) {
+export async function cadastrarPedido(usuarioId: string, dados: any) {
+    validarUsuario(usuarioId);
+
     const { mesaId, itens } = dados;
 
     if (!mongoose.Types.ObjectId.isValid(mesaId)) {
@@ -51,7 +71,10 @@ export async function cadastrarPedido(dados: any) {
         throw new Error("Adicione pelo menos um produto ao pedido.");
     }
 
-    const mesa = await Mesa.findById(mesaId);
+    const mesa = await Mesa.findOne({
+        _id: mesaId,
+        usuarioId
+    });
 
     if (!mesa) {
         throw new Error("Mesa não encontrada.");
@@ -61,7 +84,13 @@ export async function cadastrarPedido(dados: any) {
         throw new Error("A mesa selecionada não está disponível.");
     }
 
-    const itensPedido = [];
+    const itensPedido: {
+        produtoId: mongoose.Types.ObjectId;
+        nomeProduto: string;
+        precoUnitario: number;
+        quantidade: number;
+        subtotal: number;
+    }[] = [];
 
     for (const item of itens) {
         if (!mongoose.Types.ObjectId.isValid(item.produtoId)) {
@@ -74,7 +103,10 @@ export async function cadastrarPedido(dados: any) {
             throw new Error("Informe uma quantidade válida.");
         }
 
-        const produto = await Produto.findById(item.produtoId);
+        const produto = await Produto.findOne({
+            _id: item.produtoId,
+            usuarioId
+        });
 
         if (!produto || !produto.disponivel) {
             throw new Error("Um dos produtos selecionados está indisponível.");
@@ -90,10 +122,14 @@ export async function cadastrarPedido(dados: any) {
     }
 
     const valorTotal = Number(
-        itensPedido.reduce((total, item) => total + item.subtotal, 0).toFixed(2)
+        itensPedido.reduce(
+            (total, item) => total + item.subtotal,
+            0
+        ).toFixed(2)
     );
 
     const pedido = await Pedido.create({
+        usuarioId,
         mesaId: mesa._id,
         numeroMesa: mesa.numero,
         itens: itensPedido,
@@ -107,8 +143,8 @@ export async function cadastrarPedido(dados: any) {
     return pedido;
 }
 
-export async function finalizarPedido(id: string) {
-    const pedido = await buscarPedidoDocumento(id);
+export async function finalizarPedido(id: string, usuarioId: string) {
+    const pedido = await buscarPedidoDocumento(id, usuarioId);
 
     if (pedido.status !== "aberto") {
         throw new Error("Este pedido não está aberto.");
@@ -138,6 +174,7 @@ export async function finalizarPedido(id: string) {
         { pedidoId: pedido._id },
         {
             $setOnInsert: {
+                usuarioId,
                 pedidoId: pedido._id,
                 valorTotal: pedido.valorTotal,
                 finalizadoEm,
@@ -149,6 +186,7 @@ export async function finalizarPedido(id: string) {
 
     // Verifica se existem outros pedidos abertos na mesma mesa
     const outroPedidoAberto = await Pedido.exists({
+        usuarioId,
         mesaId: pedido.mesaId,
         status: "aberto",
         _id: { $ne: pedido._id }
@@ -156,16 +194,17 @@ export async function finalizarPedido(id: string) {
 
     // Libera a mesa quando não houver outros pedidos abertos
     if (!outroPedidoAberto) {
-        await Mesa.findByIdAndUpdate(pedido.mesaId, {
-            status: "disponivel"
-        });
+        await Mesa.findOneAndUpdate(
+            { _id: pedido.mesaId, usuarioId },
+            { status: "disponivel" }
+        );
     }
 
     return pedido;
 }
 
-export async function cancelarPedido(id: string) {
-    const pedido = await buscarPedidoDocumento(id);
+export async function cancelarPedido(id: string, usuarioId: string) {
+    const pedido = await buscarPedidoDocumento(id, usuarioId);
 
     if (pedido.status !== "aberto") {
         throw new Error("Este pedido não está aberto.");
@@ -175,15 +214,17 @@ export async function cancelarPedido(id: string) {
     await pedido.save();
 
     const outroPedidoAberto = await Pedido.exists({
+        usuarioId,
         mesaId: pedido.mesaId,
         status: "aberto",
         _id: { $ne: pedido._id }
     });
 
     if (!outroPedidoAberto) {
-        await Mesa.findByIdAndUpdate(pedido.mesaId, {
-            status: "disponivel"
-        });
+        await Mesa.findOneAndUpdate(
+            { _id: pedido.mesaId, usuarioId },
+            { status: "disponivel" }
+        );
     }
 
     return pedido;

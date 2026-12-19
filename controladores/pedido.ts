@@ -17,7 +17,13 @@ export async function mostrarPedidos(
     resposta: Response
 ) {
     try {
-        const pedidos = await listarPedidos();
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        const pedidos = await listarPedidos(usuarioId);
 
         resposta.render("pedidos", {
             pedidos,
@@ -39,11 +45,19 @@ export async function mostrarPedidos(
     }
 }
 
-
-export async function mostrarNovoPedido(requisicao: Request, resposta: Response) {
+export async function mostrarNovoPedido(
+    requisicao: Request,
+    resposta: Response
+) {
     try {
-        const mesas = await listarMesas();
-        const produtos = await listarProdutos();
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        const mesas = await listarMesas(usuarioId);
+        const produtos = await listarProdutos(usuarioId);
 
         resposta.render("novo-pedido", {
             mesas: mesas
@@ -68,9 +82,19 @@ export async function mostrarNovoPedido(requisicao: Request, resposta: Response)
     }
 }
 
-export async function criarPedido(requisicao: Request, resposta: Response) {
+export async function criarPedido(
+    requisicao: Request,
+    resposta: Response
+) {
     try {
-        await cadastrarPedido(requisicao.body);
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        await cadastrarPedido(usuarioId, requisicao.body);
+
         requisicao.session.sucesso = "Pedido cadastrado com sucesso!";
         resposta.redirect("/pedidos");
     } catch (erro) {
@@ -79,8 +103,14 @@ export async function criarPedido(requisicao: Request, resposta: Response) {
             : "Não foi possível cadastrar o pedido.";
 
         try {
-            const mesas = await listarMesas();
-            const produtos = await listarProdutos();
+            const usuarioId = requisicao.session.usuarioId;
+
+            if (!usuarioId) {
+                throw new Error("Sessão inválida. Faça login novamente.");
+            }
+
+            const mesas = await listarMesas(usuarioId);
+            const produtos = await listarProdutos(usuarioId);
 
             resposta.status(400).render("novo-pedido", {
                 mesas: mesas
@@ -112,7 +142,16 @@ export async function mostrarDetalhesPedido(
     resposta: Response
 ) {
     try {
-        const pedido = await buscarPedido(String(requisicao.params.id));
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        const pedido = await buscarPedido(
+            String(requisicao.params.id),
+            usuarioId
+        );
 
         resposta.render("detalhes-pedido", {
             pedido,
@@ -124,13 +163,21 @@ export async function mostrarDetalhesPedido(
     }
 }
 
-
 export async function concluirPedido(
     requisicao: Request,
     resposta: Response
 ) {
     try {
-        await finalizarPedido(String(requisicao.params.id));
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        await finalizarPedido(
+            String(requisicao.params.id),
+            usuarioId
+        );
 
         requisicao.session.sucesso = "Pedido finalizado com sucesso!";
         resposta.redirect("/pedidos");
@@ -150,7 +197,16 @@ export async function interromperPedido(
     resposta: Response
 ) {
     try {
-        await cancelarPedido(String(requisicao.params.id));
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
+        await cancelarPedido(
+            String(requisicao.params.id),
+            usuarioId
+        );
 
         requisicao.session.sucesso = "Pedido cancelado com sucesso!";
         resposta.redirect("/pedidos");

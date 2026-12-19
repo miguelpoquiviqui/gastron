@@ -1,7 +1,7 @@
-
 import mongoose, { Schema } from "mongoose";
 
 export interface IProduto {
+    usuarioId: mongoose.Types.ObjectId;
     nome: string;
     categoria: string;
     preco: number;
@@ -10,6 +10,11 @@ export interface IProduto {
 }
 
 const esquemaProduto = new Schema<IProduto>({
+    usuarioId: {
+        type: Schema.Types.ObjectId,
+        ref: "Usuario",
+        required: true
+    },
     nome: {
         type: String,
         required: true,

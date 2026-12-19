@@ -1,12 +1,22 @@
 
 import { Request, Response } from "express";
+import mongoose from "mongoose";
 
 import Mesa from "../modelos/mesa";
 import Pedido from "../modelos/pedido";
 import Venda from "../modelos/venda";
 
-export async function mostrarPainel(requisicao: Request, resposta: Response) {
+export async function mostrarPainel(
+    requisicao: Request,
+    resposta: Response
+) {
     try {
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
         const inicioHoje = new Date();
         inicioHoje.setHours(0, 0, 0, 0);
 
@@ -16,57 +26,63 @@ export async function mostrarPainel(requisicao: Request, resposta: Response) {
         const [
             totalMesas,
             mesasOcupadas,
+            mesasDisponiveis,
             pedidosAbertos,
             pedidosHoje,
             pedidosFinalizadosHoje,
             pedidosRecentes
         ] = await Promise.all([
-            Mesa.countDocuments(),
+            Mesa.countDocuments({ usuarioId }),
 
             Mesa.countDocuments({
+                usuarioId,
                 status: "ocupada"
             }),
 
+            Mesa.countDocuments({
+                usuarioId,
+                status: "disponivel"
+            }),
+
             Pedido.countDocuments({
+                usuarioId,
                 status: "aberto"
             }),
 
             Pedido.countDocuments({
+                usuarioId,
                 criadoEm: {
                     $gte: inicioHoje,
                     $lt: fimHoje
                 }
             }),
 
-Pedido.find({
-    status: "finalizado",
-    $expr: {
-        $and: [
-            {
-                $gte: [
-                    { $ifNull: ["$finalizadoEm", "$criadoEm"] },
-                    inicioHoje
-                ]
-            },
-            {
-                $lt: [
-                    { $ifNull: ["$finalizadoEm", "$criadoEm"] },
-                    fimHoje
-                ]
-            }
-        ]
-    }
-}).lean(),
+            Pedido.find({
+                usuarioId,
+                status: "finalizado",
+                $expr: {
+                    $and: [
+                        {
+                            $gte: [
+                                { $ifNull: ["$finalizadoEm", "$criadoEm"] },
+                                inicioHoje
+                            ]
+                        },
+                        {
+                            $lt: [
+                                { $ifNull: ["$finalizadoEm", "$criadoEm"] },
+                                fimHoje
+                            ]
+                        }
+                    ]
+                }
+            }).lean(),
 
-            Pedido.find()
+            Pedido.find({ usuarioId })
                 .sort({ criadoEm: -1 })
                 .limit(5)
                 .lean()
         ]);
-
-        const mesasDisponiveis = await Mesa.countDocuments({
-            status: "disponivel"
-        });
 
         const faturamento = pedidosFinalizadosHoje.reduce(
             (total, pedido) => total + pedido.valorTotal,
@@ -127,12 +143,17 @@ Pedido.find({
     }
 }
 
-
 export async function obterDadosGrafico(
     requisicao: Request,
     resposta: Response
 ) {
     try {
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
         // Obtém a data atual no fuso horário de São Paulo
         const agora = new Date();
 
@@ -163,10 +184,11 @@ export async function obterDadosGrafico(
         const inicio = new Date(`${datas[0]}T00:00:00-03:00`);
         const fim = new Date(`${dataHoje}T23:59:59.999-03:00`);
 
-        // Busca o histórico de vendas dos últimos 30 dias
+        // Busca somente as vendas deste usuário
         const vendas = await Venda.aggregate([
             {
                 $match: {
+                    usuarioId: new mongoose.Types.ObjectId(usuarioId),
                     finalizadoEm: {
                         $gte: inicio,
                         $lte: fim

@@ -7,6 +7,12 @@ export async function mostrarRelatorios(
     resposta: Response
 ) {
     try {
+        const usuarioId = requisicao.session.usuarioId;
+
+        if (!usuarioId) {
+            throw new Error("Sessão inválida. Faça login novamente.");
+        }
+
         const periodoSolicitado = Number(requisicao.query.periodo);
 
         const dias = [1, 7, 30, 90].includes(periodoSolicitado)
@@ -18,8 +24,11 @@ export async function mostrarRelatorios(
         dataInicio.setDate(dataInicio.getDate() - (dias - 1));
 
         const pedidos = await Pedido.find({
+            usuarioId,
             criadoEm: { $gte: dataInicio }
-        }).sort({ criadoEm: -1 }).lean();
+        })
+            .sort({ criadoEm: -1 })
+            .lean();
 
         const pedidosFinalizados = pedidos.filter(
             pedido => pedido.status === "finalizado"
@@ -69,7 +78,9 @@ export async function mostrarRelatorios(
             data.setDate(data.getDate() + indice);
 
             const pedidosDoDia = pedidosFinalizados.filter(pedido => {
-                const dataPedido = new Date(pedido.criadoEm);
+                const dataPedido = new Date(
+                    pedido.finalizadoEm || pedido.criadoEm
+                );
 
                 return dataPedido.toDateString() === data.toDateString();
             });

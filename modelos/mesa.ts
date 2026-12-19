@@ -1,7 +1,7 @@
-
 import mongoose, { Schema } from "mongoose";
 
 export interface IMesa {
+    usuarioId: mongoose.Types.ObjectId;
     numero: number;
     capacidade: number;
     status: "disponivel" | "ocupada" | "indisponivel";
@@ -9,10 +9,14 @@ export interface IMesa {
 }
 
 const esquemaMesa = new Schema<IMesa>({
+    usuarioId: {
+        type: Schema.Types.ObjectId,
+        ref: "Usuario",
+        required: true
+    },
     numero: {
         type: Number,
         required: true,
-        unique: true,
         min: 1
     },
     capacidade: {
@@ -30,6 +34,11 @@ const esquemaMesa = new Schema<IMesa>({
         default: Date.now
     }
 });
+
+esquemaMesa.index(
+    { usuarioId: 1, numero: 1 },
+    { unique: true }
+);
 
 const Mesa = mongoose.model<IMesa>("Mesa", esquemaMesa);
 
