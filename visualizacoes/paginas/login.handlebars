@@ -1,0 +1,62 @@
+
+<div class="autenticacao">
+    <div class="autenticacao-conteudo">
+        <a href="/" class="logo">gastron<span>.</span></a>
+
+        <div class="autenticacao-titulo">
+            <span class="etiqueta">BEM-VINDO DE VOLTA</span>
+            <h1>Acesse sua conta.</h1>
+            <p>Entre na plataforma para acompanhar e gerenciar seu restaurante.</p>
+        </div>
+
+        {{#if erro}}
+            <div class="mensagem mensagem-erro">{{erro}}</div>
+        {{/if}}
+
+        {{#if sucesso}}
+            <div class="mensagem mensagem-sucesso">{{sucesso}}</div>
+        {{/if}}
+
+        <form action="/login" method="POST" class="formulario-autenticacao">
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="seuemail@exemplo.com"
+                    value="{{dados.email}}"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Digite sua senha"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="botao-autenticacao">
+                Entrar na plataforma
+            </button>
+        </form>
+
+        <p class="autenticacao-alternativa">
+            Ainda não possui uma conta? <a href="/cadastro">Criar conta</a>
+        </p>
+    </div>
+
+    <div class="autenticacao-lateral">
+        <div class="autenticacao-lateral-conteudo">
+            <span class="lateral-etiqueta">GESTÃO INTELIGENTE</span>
+            <h2>Organização<br>em cada detalhe.</h2>
+            <p>Tenha o controle da operação do seu restaurante em um único lugar.</p>
+            <div class="lateral-detalhe">GASTRON — GESTÃO SIMPLIFICADA</div>
+        </div>
+    </div>
+</div>

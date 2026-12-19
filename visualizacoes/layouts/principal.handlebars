@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8B2635">
+    <title>Gastron — Gestão para restaurantes</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+    <link rel="stylesheet" href="/css/responsividade-gastron.css">
+    <link rel="icon" type="image/png" href="/imagens/icon.png">
+</head>
+<body>
+
+    {{#if sucesso}}
+        <div class="mensagem-sistema mensagem-sucesso" role="status">
+            {{sucesso}}
+        </div>
+    {{/if}}
+
+    {{#if erro}}
+        <div class="mensagem-sistema mensagem-erro" role="alert">
+            {{erro}}
+        </div>
+    {{/if}}
+
+    {{{body}}}
+
+</body>
+</html>

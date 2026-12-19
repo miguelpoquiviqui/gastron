@@ -1,0 +1,187 @@
+
+<div class="painel">
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">GERENCIAMENTO</span>
+                <h1>Cardápio</h1>
+                <p>Gerencie os produtos disponíveis no seu restaurante.</p>
+            </div>
+        </header>
+
+        {{#if erro}}
+            <div class="mensagem mensagem-erro">{{erro}}</div>
+        {{/if}}
+
+        <section class="resumo-mesas">
+            <div class="cartao-resumo">
+                <span>Total de produtos</span>
+                <strong>{{quantidadeProdutos}}</strong>
+            </div>
+
+            <div class="cartao-resumo">
+                <span>Disponíveis</span>
+                <strong>{{quantidadeDisponiveis}}</strong>
+            </div>
+
+            <div class="cartao-resumo">
+                <span>Indisponíveis</span>
+                <strong>{{quantidadeIndisponiveis}}</strong>
+            </div>
+        </section>
+
+        <section class="secao-mesas">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Cadastrar produto</h2>
+                    <p>Adicione um novo item ao cardápio.</p>
+                </div>
+            </div>
+
+            <form action="/produtos" method="POST" class="formulario-mesa">
+                <div class="campo-formulario">
+                    <label for="nome">Nome do produto</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Ex.: Hambúrguer artesanal"
+                        value="{{dados.nome}}"
+                        required
+                    >
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="categoria">Categoria</label>
+                    <input
+                        type="text"
+                        id="categoria"
+                        name="categoria"
+                        placeholder="Ex.: Lanches"
+                        value="{{dados.categoria}}"
+                        required
+                    >
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="preco">Preço (R$)</label>
+                    <input
+                        type="number"
+                        id="preco"
+                        name="preco"
+                        placeholder="0,00"
+                        min="0.01"
+                        step="0.01"
+                        value="{{dados.preco}}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao-principal">
+                    Cadastrar produto
+                </button>
+            </form>
+        </section>
+
+        <section class="secao-mesas">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Produtos cadastrados</h2>
+                    <p>Visualize e gerencie os itens do seu cardápio.</p>
+                </div>
+            </div>
+
+            {{#if produtos.length}}
+                <div class="grade-mesas">
+                    {{#each produtos}}
+                        <article class="cartao-mesa">
+                            <div class="cabecalho-cartao-mesa">
+                                <span class="numero-mesa">{{this.nome}}</span>
+
+                                {{#if this.disponivel}}
+                                    <span class="status-mesa disponivel">
+                                        Disponível
+                                    </span>
+                                {{else}}
+                                    <span class="status-mesa indisponivel">
+                                        Indisponível
+                                    </span>
+                                {{/if}}
+                            </div>
+
+                            <div class="informacoes-mesa">
+                                <p>
+                                    <strong>Categoria:</strong>
+                                    {{this.categoria}}
+                                </p>
+
+                                <p>
+                                    <strong>Preço:</strong>
+                                    R$ {{this.preco}}
+                                </p>
+                            </div>
+
+                            <div class="acoes-mesa">
+                                <a
+                                    href="/produtos/editar/{{this._id}}"
+                                    class="botao-editar"
+                                >
+                                    Editar
+                                </a>
+
+                                <form
+                                    action="/produtos/disponibilidade/{{this._id}}"
+                                    method="POST"
+                                >
+                                    {{#if this.disponivel}}
+                                        <input
+                                            type="hidden"
+                                            name="disponivel"
+                                            value="false"
+                                        >
+                                        <button type="submit" class="botao-status">
+                                            Indisponibilizar
+                                        </button>
+                                    {{else}}
+                                        <input
+                                            type="hidden"
+                                            name="disponivel"
+                                            value="true"
+                                        >
+                                        <button type="submit" class="botao-status">
+                                            Disponibilizar
+                                        </button>
+                                    {{/if}}
+                                </form>
+
+                                <form
+                                    action="/produtos/excluir/{{this._id}}"
+                                    method="POST"
+                                    onsubmit="return confirm('Tem certeza que deseja excluir este produto?')"
+                                >
+                                    <button type="submit" class="botao-excluir">
+                                        Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        </article>
+                    {{/each}}
+                </div>
+            {{else}}
+                <div class="estado-vazio">
+                    <h3>Nenhum produto cadastrado</h3>
+                    <p>Comece adicionando o primeiro produto ao cardápio.</p>
+                </div>
+            {{/if}}
+        </section>
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Desenvolvido por Miguel Poquiviqui</span>
+        </footer>
+    </main>
+</div>
+
+<script src="/js/painel.js"></script>

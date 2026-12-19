@@ -1,0 +1,183 @@
+
+<div class="painel">
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">VISÃO GERAL</span>
+                <h1>Olá, {{usuario}}!</h1>
+                <p>Acompanhe o desempenho do seu restaurante.</p>
+            </div>
+
+            <div class="cabecalho-data">
+                <span>PAINEL ADMINISTRATIVO</span>
+                <strong>GASTRON</strong>
+            </div>
+        </header>
+
+<section class="indicadores">
+
+    <article class="indicador-card">
+        <div class="indicador-topo">
+            <span>Faturamento de hoje</span>
+            <span class="indicador-icone">R$</span>
+        </div>
+
+        <strong>R$ {{faturamentoHoje}}</strong>
+        <small>{{quantidadeFinalizados}} pedidos finalizados</small>
+    </article>
+
+    <article class="indicador-card">
+        <div class="indicador-topo">
+            <span>Pedidos hoje</span>
+            <span class="indicador-icone">▤</span>
+        </div>
+
+        <strong>{{pedidosHoje}}</strong>
+        <small>Pedidos registrados hoje</small>
+    </article>
+
+    <article class="indicador-card">
+        <div class="indicador-topo">
+            <span>Mesas disponíveis</span>
+            <span class="indicador-icone">▦</span>
+        </div>
+
+        <strong>{{mesasDisponiveis}}</strong>
+        <small>{{mesasOcupadas}} mesas ocupadas</small>
+    </article>
+
+    <article class="indicador-card">
+        <div class="indicador-topo">
+            <span>Taxa de ocupação</span>
+            <span class="indicador-icone">%</span>
+        </div>
+
+        <strong>{{taxaOcupacao}}%</strong>
+        <small>{{totalMesas}} mesas cadastradas</small>
+    </article>
+
+    <article class="indicador-card">
+        <div class="indicador-topo">
+            <span>Pedidos pendentes</span>
+            <span class="indicador-icone">◷</span>
+        </div>
+
+        <strong>{{pedidosAbertos}}</strong>
+        <small>Aguardando finalização</small>
+    </article>
+
+    <article class="indicador-card">
+        <div class="indicador-topo">
+            <span>Ticket médio</span>
+            <span class="indicador-icone">R$</span>
+        </div>
+
+        <strong>R$ {{ticketMedio}}</strong>
+        <small>Por pedido finalizado hoje</small>
+    </article>
+
+</section>
+
+
+<section class="painel-inferior">
+
+    <!-- GRÁFICO DE VENDAS -->
+    <div class="painel-bloco bloco-grafico">
+
+        <div class="bloco-cabecalho">
+            <div>
+                <h2>Resultados de vendas</h2>
+                <p>Acompanhe o faturamento dos últimos 7 dias.</p>
+            </div>
+
+            <span class="bloco-etiqueta">ÚLTIMOS 7 DIAS</span>
+        </div>
+
+        <div class="grafico-container">
+            <canvas id="graficoVendas"></canvas>
+        </div>
+
+    </div>
+
+    <!-- MOVIMENTAÇÃO RECENTE -->
+    <div class="painel-bloco">
+
+        <div class="bloco-cabecalho">
+            <div>
+                <h2>Movimentação recente</h2>
+                <p>Últimos pedidos registrados no restaurante.</p>
+            </div>
+
+            <a href="/pedidos" class="bloco-etiqueta">
+                VER TODOS
+            </a>
+        </div>
+
+        {{#if movimentacoes.length}}
+
+            <div class="lista-pedidos">
+
+                {{#each movimentacoes}}
+
+                    <article class="cartao-pedido">
+
+                        <div class="pedido-informacoes">
+
+                            <div class="pedido-identificacao">
+                                <strong>Mesa {{this.numeroMesa}}</strong>
+
+                                <span class="status-pedido status-{{this.status}}">
+                                    {{this.statusFormatado}}
+                                </span>
+                            </div>
+
+                            <div class="pedido-detalhes">
+                                <span>{{this.dataFormatada}}</span>
+                                <strong>R$ {{this.valorTotal}}</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="pedido-acoes">
+                            <a
+                                href="/pedidos/detalhes/{{this._id}}"
+                                class="botao-editar"
+                            >
+                                Detalhes
+                            </a>
+                        </div>
+
+                    </article>
+
+                {{/each}}
+
+            </div>
+
+        {{else}}
+
+            <div class="estado-vazio">
+                <div class="estado-icone">▤</div>
+                <strong>Nenhuma movimentação ainda</strong>
+                <p>Os pedidos registrados aparecerão aqui.</p>
+            </div>
+
+        {{/if}}
+
+    </div>
+
+</section>
+
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Desenvolvido por Miguel Poquiviqui</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/painel.js"></script>

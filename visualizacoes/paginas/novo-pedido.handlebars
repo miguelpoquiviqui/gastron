@@ -1,0 +1,180 @@
+
+<div class="painel">
+
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">OPERAÇÃO</span>
+                <h1>Novo pedido</h1>
+                <p>Registre um pedido com um ou mais produtos.</p>
+            </div>
+
+            <a href="/pedidos" class="botao-editar">
+                Voltar aos pedidos
+            </a>
+        </header>
+
+        {{#if erro}}
+            <div class="mensagem mensagem-erro">
+                {{erro}}
+            </div>
+        {{/if}}
+
+        <section class="secao-mesas">
+
+            <div class="titulo-secao">
+                <div>
+                    <h2>Informações do pedido</h2>
+                    <p>Selecione a mesa e adicione os produtos.</p>
+                </div>
+            </div>
+
+            {{#if mesas.length}}
+
+                {{#if produtos.length}}
+
+                    <form action="/pedidos" method="POST" class="formulario-mesa" id="formularioPedido">
+
+                        <div class="campo-formulario">
+                            <label for="mesaId">Mesa</label>
+
+                            <select name="mesaId" id="mesaId" required>
+                                <option value="">Selecione uma mesa</option>
+
+                                {{#each mesas}}
+                                    <option value="{{this._id}}">
+                                        Mesa {{this.numero}} — {{this.capacidade}} pessoas
+                                    </option>
+                                {{/each}}
+
+                            </select>
+                        </div>
+
+                        <div class="titulo-secao">
+                            <div>
+                                <h2>Produtos do pedido</h2>
+                                <p>Adicione quantos produtos forem necessários.</p>
+                            </div>
+                        </div>
+
+                        <div id="listaProdutosPedido">
+
+                            <div class="item-produto-pedido">
+
+                                <div class="campo-formulario">
+                                    <label>Produto</label>
+
+                                    <select name="itens[0][produtoId]" required>
+                                        <option value="">Selecione um produto</option>
+
+                                        {{#each produtos}}
+                                            <option value="{{_id}}">
+                                                {{nome}} — R$ {{preco}}
+                                            </option>
+                                        {{/each}}
+
+                                    </select>
+                                </div>
+
+                                <div class="campo-formulario">
+                                    <label>Quantidade</label>
+
+                                    <input
+                                        type="number"
+                                        name="itens[0][quantidade]"
+                                        min="1"
+                                        value="1"
+                                        required
+                                    >
+                                </div>
+
+                                <button type="button" class="botao-remover-produto" disabled>
+                                    Remover
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button type="button" id="adicionarProduto" class="botao-editar">
+                            + Adicionar outro produto
+                        </button>
+
+                        <button type="submit" class="botao-principal">
+                            Registrar pedido
+                        </button>
+
+                    </form>
+
+                    <template id="modeloProdutoPedido">
+
+                        <div class="item-produto-pedido">
+
+                            <div class="campo-formulario">
+                                <label>Produto</label>
+
+                                <select required>
+                                    <option value="">Selecione um produto</option>
+
+                                    {{#each produtos}}
+                                        <option value="{{_id}}">
+                                            {{nome}} — R$ {{preco}}
+                                        </option>
+                                    {{/each}}
+
+                                </select>
+                            </div>
+
+                            <div class="campo-formulario">
+                                <label>Quantidade</label>
+
+                                <input type="number" min="1" value="1" required>
+                            </div>
+
+                            <button type="button" class="botao-remover-produto">
+                                Remover
+                            </button>
+
+                        </div>
+
+                    </template>
+
+                {{else}}
+
+                    <div class="estado-vazio">
+                        <h3>Nenhum produto disponível</h3>
+                        <p>Cadastre produtos no cardápio antes de criar um pedido.</p>
+                        <a href="/produtos" class="botao-principal">
+                            Acessar cardápio
+                        </a>
+                    </div>
+
+                {{/if}}
+
+            {{else}}
+
+                <div class="estado-vazio">
+                    <h3>Nenhuma mesa disponível</h3>
+                    <p>Cadastre uma mesa ou libere uma mesa ocupada para continuar.</p>
+                    <a href="/mesas" class="botao-principal">
+                        Acessar mesas
+                    </a>
+                </div>
+
+            {{/if}}
+
+        </section>
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Gestão inteligente. Operação simplificada.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/pedidos.js"></script>

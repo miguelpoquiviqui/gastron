@@ -1,0 +1,71 @@
+
+<div class="autenticacao">
+    <div class="autenticacao-conteudo">
+        <a href="/" class="logo">gastron<span>.</span></a>
+
+        <div class="autenticacao-titulo">
+            <span class="etiqueta">SEJA BEM-VINDO</span>
+            <h1>Crie sua conta.</h1>
+            <p>Cadastre-se para começar a organizar a gestão do seu restaurante.</p>
+        </div>
+
+        {{#if erro}}
+            <div class="mensagem mensagem-erro">{{erro}}</div>
+        {{/if}}
+
+        <form action="/cadastro" method="POST" class="formulario-autenticacao">
+            <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Digite seu nome"
+                    value="{{dados.nome}}"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="seuemail@exemplo.com"
+                    value="{{dados.email}}"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    name="senha"
+                    placeholder="Mínimo de 6 caracteres"
+                    minlength="6"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="botao-autenticacao">
+                Criar minha conta
+            </button>
+        </form>
+
+        <p class="autenticacao-alternativa">
+            Já possui uma conta? <a href="/login">Entrar</a>
+        </p>
+    </div>
+
+    <div class="autenticacao-lateral">
+        <div class="autenticacao-lateral-conteudo">
+            <span class="lateral-etiqueta">GESTÃO INTELIGENTE</span>
+            <h2>Seu restaurante.<br>Seu controle.</h2>
+            <p>Uma gestão mais simples, organizada e eficiente para o seu negócio.</p>
+            <div class="lateral-detalhe">GASTRON — GESTÃO SIMPLIFICADA</div>
+        </div>
+    </div>
+</div>

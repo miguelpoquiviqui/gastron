@@ -1,0 +1,79 @@
+
+<div class="painel">
+
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">GERENCIAMENTO</span>
+                <h1>Editar mesa</h1>
+                <p>Atualize as informações da mesa selecionada.</p>
+            </div>
+        </header>
+
+        <section class="edicao-mesa">
+            <div class="edicao-mesa-cabecalho">
+                <div>
+                    <h2>Informações da mesa</h2>
+                    <p>Altere os dados abaixo e salve as modificações.</p>
+                </div>
+
+                <span class="status-mesa status-{{mesa.status}}">
+                    {{#if (eq mesa.status "disponivel")}}
+                        Disponível
+                    {{else if (eq mesa.status "ocupada")}}
+                        Ocupada
+                    {{else}}
+                        Indisponível
+                    {{/if}}
+                </span>
+            </div>
+
+            <form action="/mesas/editar/{{mesa._id}}" method="POST" class="formulario-edicao-mesa">
+
+                <div class="campo">
+                    <label for="numero">Número da mesa</label>
+                    <input
+                        type="number"
+                        id="numero"
+                        name="numero"
+                        min="1"
+                        value="{{mesa.numero}}"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="capacidade">Capacidade de pessoas</label>
+                    <input
+                        type="number"
+                        id="capacidade"
+                        name="capacidade"
+                        min="1"
+                        value="{{mesa.capacidade}}"
+                        required
+                    >
+                </div>
+
+                <div class="edicao-mesa-acoes">
+                    <a href="/mesas" class="botao-cancelar-edicao">Cancelar</a>
+                    <button type="submit" class="botao-adicionar-mesa">
+                        Salvar alterações
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Desenvolvido por Miguel Poquiviqui</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/painel.js"></script>

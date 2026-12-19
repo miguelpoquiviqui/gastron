@@ -1,0 +1,159 @@
+
+<div class="painel">
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">GERENCIAMENTO</span>
+                <h1>Mesas</h1>
+                <p>Organize e acompanhe as mesas do seu restaurante.</p>
+            </div>
+            <div class="cabecalho-data">
+                <span>PAINEL ADMINISTRATIVO</span>
+                <strong>GASTRON</strong>
+            </div>
+        </header>
+
+        {{#if erro}}
+            <div class="mensagem mensagem-erro">{{erro}}</div>
+        {{/if}}
+
+        <section class="resumo-mesas">
+            <div class="resumo-mesa-card">
+                <span>Total de mesas</span>
+                <strong>{{mesas.length}}</strong>
+            </div>
+            <div class="resumo-mesa-card">
+                <span>Disponíveis</span>
+                <strong>{{quantidadeDisponiveis}}</strong>
+            </div>
+            <div class="resumo-mesa-card">
+                <span>Ocupadas</span>
+                <strong>{{quantidadeOcupadas}}</strong>
+            </div>
+            <div class="resumo-mesa-card">
+                <span>Indisponíveis</span>
+                <strong>{{quantidadeIndisponiveis}}</strong>
+            </div>
+        </section>
+
+        <section class="gerenciamento-mesas">
+            <div class="titulo-secao-mesas">
+                <div>
+                    <h2>Suas mesas</h2>
+                    <p>Visualize e gerencie as mesas do restaurante.</p>
+                </div>
+            </div>
+
+            <form action="/mesas" method="POST" class="formulario-mesa">
+                <div class="campo">
+                    <label for="numero">Número da mesa</label>
+                    <input
+                        type="number"
+                        id="numero"
+                        name="numero"
+                        min="1"
+                        placeholder="Ex.: 01"
+                        value="{{dados.numero}}"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="capacidade">Capacidade de pessoas</label>
+                    <input
+                        type="number"
+                        id="capacidade"
+                        name="capacidade"
+                        min="1"
+                        placeholder="Ex.: 4"
+                        value="{{dados.capacidade}}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="botao-adicionar-mesa">
+                    + Adicionar mesa
+                </button>
+            </form>
+
+            <div class="grade-mesas">
+                {{#each mesas}}
+                    <article class="mesa-card">
+                        <div class="mesa-card-topo">
+                            <span class="mesa-numero">MESA {{this.numero}}</span>
+                            <span class="status-mesa status-{{this.status}}">
+                                {{#if (eq this.status "disponivel")}}
+                                    Disponível
+                                {{else if (eq this.status "ocupada")}}
+                                    Ocupada
+                                {{else}}
+                                    Indisponível
+                                {{/if}}
+                            </span>
+                        </div>
+
+                        <div class="mesa-card-centro">
+                            <div class="mesa-icone">▦</div>
+                            <strong>Mesa {{this.numero}}</strong>
+                            <span>Capacidade: {{this.capacidade}} pessoas</span>
+                        </div>
+
+                        <div class="mesa-card-acoes">
+                            <a
+                                href="/mesas/editar/{{this._id}}"
+                                class="botao-editar-mesa"
+                            >
+                                Editar
+                            </a>
+
+                            <form
+                                action="/mesas/excluir/{{this._id}}"
+                                method="POST"
+                                onsubmit="return confirm('Deseja realmente excluir esta mesa?')"
+                            >
+                                <button type="submit" class="botao-excluir-mesa">
+                                    Excluir
+                                </button>
+                            </form>
+                        </div>
+
+                        <form
+                            action="/mesas/status/{{this._id}}"
+                            method="POST"
+                            class="formulario-status"
+                        >
+                            <select name="status" aria-label="Alterar status da mesa">
+                                <option value="disponivel" {{#if (eq this.status "disponivel")}}selected{{/if}}>
+                                    Disponível
+                                </option>
+                                <option value="ocupada" {{#if (eq this.status "ocupada")}}selected{{/if}}>
+                                    Ocupada
+                                </option>
+                                <option value="indisponivel" {{#if (eq this.status "indisponivel")}}selected{{/if}}>
+                                    Reservada
+                                </option>
+                            </select>
+
+                            <button type="submit">Atualizar status</button>
+                        </form>
+                    </article>
+                {{else}}
+                    <div class="mesas-vazias">
+                        <div>▤</div>
+                        <strong>Nenhuma mesa cadastrada</strong>
+                        <p>Adicione sua primeira mesa utilizando o formulário acima.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Desenvolvido por Miguel Poquiviqui</span>
+        </footer>
+    </main>
+</div>
+
+<script src="/js/painel.js"></script>

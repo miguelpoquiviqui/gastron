@@ -1,0 +1,158 @@
+
+import { Request, Response } from "express";
+
+import {
+    cadastrarProduto,
+    listarProdutos,
+    buscarProduto,
+    atualizarProduto,
+    atualizarDisponibilidade,
+    excluirProduto
+} from "../servicos/produto";
+
+export async function mostrarProdutos(
+    requisicao: Request,
+    resposta: Response
+) {
+    try {
+        const produtos = await listarProdutos();
+
+        resposta.render("produtos", {
+            produtos,
+            usuario: requisicao.session.usuarioNome,
+            quantidadeProdutos: produtos.length,
+            quantidadeDisponiveis: produtos.filter(
+                produto => produto.disponivel
+            ).length,
+            quantidadeIndisponiveis: produtos.filter(
+                produto => !produto.disponivel
+            ).length
+        });
+    } catch (erro) {
+        console.error("Erro ao carregar produtos:", erro);
+        resposta.status(500).send("Não foi possível carregar os produtos.");
+    }
+}
+
+export async function criarProduto(
+    requisicao: Request,
+    resposta: Response
+) {
+    try {
+        await cadastrarProduto(requisicao.body);
+        requisicao.session.sucesso = "Produto cadastrado com sucesso!";
+        resposta.redirect("/produtos");
+    } catch (erro) {
+        const mensagem = erro instanceof Error
+            ? erro.message
+            : "Não foi possível cadastrar o produto.";
+
+        try {
+            const produtos = await listarProdutos();
+
+            resposta.status(400).render("produtos", {
+                produtos,
+                usuario: requisicao.session.usuarioNome,
+                quantidadeProdutos: produtos.length,
+                quantidadeDisponiveis: produtos.filter(
+                    produto => produto.disponivel
+                ).length,
+                quantidadeIndisponiveis: produtos.filter(
+                    produto => !produto.disponivel
+                ).length,
+                erro: mensagem,
+                dados: requisicao.body
+            });
+        } catch {
+            resposta.status(500).send("Não foi possível carregar os produtos.");
+        }
+    }
+}
+
+export async function mostrarEdicaoProduto(
+    requisicao: Request,
+    resposta: Response
+) {
+    try {
+        const produto = await buscarProduto(String(requisicao.params.id));
+
+        resposta.render("editar-produto", {
+            produto,
+            usuario: requisicao.session.usuarioNome
+        });
+    } catch (erro) {
+        console.error("Erro ao buscar produto:", erro);
+        resposta.redirect("/produtos");
+    }
+}
+
+export async function editarProduto(
+    requisicao: Request,
+    resposta: Response
+) {
+    try {
+        await atualizarProduto(
+            String(requisicao.params.id),
+            requisicao.body
+        );
+
+        requisicao.session.sucesso = "Produto atualizado com sucesso!";
+        resposta.redirect("/produtos");
+    } catch (erro) {
+        console.error("Erro ao editar produto:", erro);
+
+        requisicao.session.erro = erro instanceof Error
+            ? erro.message
+            : "Não foi possível atualizar o produto.";
+
+        resposta.redirect("/produtos");
+    }
+}
+
+export async function mudarDisponibilidadeProduto(
+    requisicao: Request,
+    resposta: Response
+) {
+    try {
+        const disponivel = requisicao.body.disponivel === "true";
+
+        await atualizarDisponibilidade(
+            String(requisicao.params.id),
+            disponivel
+        );
+
+        requisicao.session.sucesso = disponivel
+            ? "Produto ativado com sucesso!"
+            : "Produto desativado com sucesso!";
+
+        resposta.redirect("/produtos");
+    } catch (erro) {
+        console.error("Erro ao alterar disponibilidade:", erro);
+
+        requisicao.session.erro = erro instanceof Error
+            ? erro.message
+            : "Não foi possível alterar a disponibilidade.";
+
+        resposta.redirect("/produtos");
+    }
+}
+
+export async function removerProduto(
+    requisicao: Request,
+    resposta: Response
+) {
+    try {
+        await excluirProduto(String(requisicao.params.id));
+
+        requisicao.session.sucesso = "Produto excluído com sucesso!";
+        resposta.redirect("/produtos");
+    } catch (erro) {
+        console.error("Erro ao excluir produto:", erro);
+
+        requisicao.session.erro = erro instanceof Error
+            ? erro.message
+            : "Não foi possível excluir o produto.";
+
+        resposta.redirect("/produtos");
+    }
+}

@@ -1,0 +1,148 @@
+
+<div class="painel">
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">ANÁLISE DE DESEMPENHO</span>
+                <h1>Relatórios</h1>
+                <p>Acompanhe os resultados e o desempenho do restaurante.</p>
+            </div>
+
+            <div class="cabecalho-data">
+                <span>PAINEL ADMINISTRATIVO</span>
+                <strong>GASTRON</strong>
+            </div>
+        </header>
+
+        <section class="relatorios-filtros">
+            <div>
+                <h2>Visão geral</h2>
+                <p>Selecione o período para consultar os resultados.</p>
+            </div>
+
+           
+<form action="/relatorios" method="GET">
+    <select name="periodo" onchange="this.form.submit()">
+
+        <option value="1" {{#if (eq periodo 1)}}selected{{/if}}>
+            Hoje
+        </option>
+
+        <option value="7" {{#if (eq periodo 7)}}selected{{/if}}>
+            Últimos 7 dias
+        </option>
+
+        <option value="30" {{#if (eq periodo 30)}}selected{{/if}}>
+            Últimos 30 dias
+        </option>
+
+        <option value="90" {{#if (eq periodo 90)}}selected{{/if}}>
+            Últimos 90 dias
+        </option>
+
+    </select>
+</form>
+        </section>
+
+        <section class="relatorios-indicadores">
+
+            <article class="indicador-card">
+                <div class="indicador-topo">
+                    <span>Faturamento</span>
+                    <span class="indicador-icone">R$</span>
+                </div>
+                <strong>R$ {{faturamento}}</strong>
+                <small>Pedidos finalizados</small>
+            </article>
+
+            <article class="indicador-card">
+                <div class="indicador-topo">
+                    <span>Total de pedidos</span>
+                    <span class="indicador-icone">▤</span>
+                </div>
+                <strong>{{totalPedidos}}</strong>
+                <small>Pedidos no período</small>
+            </article>
+
+            <article class="indicador-card">
+                <div class="indicador-topo">
+                    <span>Finalizados</span>
+                    <span class="indicador-icone">✓</span>
+                </div>
+                <strong>{{totalFinalizados}}</strong>
+                <small>Pedidos concluídos</small>
+            </article>
+
+            <article class="indicador-card">
+                <div class="indicador-topo">
+                    <span>Cancelados</span>
+                    <span class="indicador-icone">×</span>
+                </div>
+                <strong>{{totalCancelados}}</strong>
+                <small>Pedidos cancelados</small>
+            </article>
+
+        </section>
+
+        <section class="relatorios-conteudo">
+
+            <div class="painel-bloco">
+                <div class="bloco-cabecalho">
+                    <div>
+                        <h2>Histórico de faturamento</h2>
+                        <p>Faturamento diário no período selecionado.</p>
+                    </div>
+                </div>
+
+                <div class="relatorio-historico">
+                    {{#each historico}}
+                        <div class="historico-item">
+                            <span>{{this.data}}</span>
+                            <strong>R$ {{this.faturamento}}</strong>
+                        </div>
+                    {{/each}}
+                </div>
+            </div>
+
+            <div class="painel-bloco">
+                <div class="bloco-cabecalho">
+                    <div>
+                        <h2>Produtos mais vendidos</h2>
+                        <p>Os cinco produtos com maior quantidade vendida.</p>
+                    </div>
+                </div>
+
+                {{#if produtosMaisVendidos.length}}
+                    <div class="relatorio-produtos">
+                        {{#each produtosMaisVendidos}}
+                            <article class="relatorio-produto">
+                                <div>
+                                    <strong>{{this.nome}}</strong>
+                                    <small>{{this.quantidade}} unidades vendidas</small>
+                                </div>
+                                <strong>
+                                    R$ {{this.faturamento}}
+                                </strong>
+                            </article>
+                        {{/each}}
+                    </div>
+                {{else}}
+                    <div class="estado-vazio">
+                        <strong>Nenhuma venda no período</strong>
+                        <p>Os produtos vendidos aparecerão aqui.</p>
+                    </div>
+                {{/if}}
+            </div>
+
+        </section>
+
+        <footer class="rodape-painel">
+            <span>Gastron — Gestão inteligente. Operação simplificada.</span>
+            <span>Desenvolvido por Miguel Poquiviqui</span>
+        </footer>
+
+    </main>
+</div>

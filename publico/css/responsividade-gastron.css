@@ -1,0 +1,667 @@
+/* =========================================================
+   GASTRON — RESPONSIVIDADE DO SISTEMA
+   Arquivo complementar: carregar DEPOIS de /css/estilo.css
+   Não substitui o CSS principal.
+========================================================= */
+
+/* Ajustes gerais para telas menores */
+@media (max-width: 1100px) {
+    .conteudo-painel {
+        padding: 25px 24px;
+        gap: 18px;
+    }
+
+    .grade-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resumo-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .painel-inferior {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .relatorios-conteudo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets */
+@media (max-width: 800px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .painel {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    /* Menu passa a ocupar o topo da página */
+    .menu-lateral,
+    .painel.menu-recolhido .menu-lateral {
+        position: relative;
+        z-index: 20;
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        padding: 12px 16px 10px;
+        overflow: visible;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .menu-logo,
+    .painel.menu-recolhido .menu-logo {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        min-height: 40px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .menu-logo a,
+    .painel.menu-recolhido .menu-logo a {
+        display: inline-block;
+        font-size: 25px;
+    }
+
+    .menu-logo button {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo-painel,
+    .painel.menu-recolhido .logo-painel {
+        display: none;
+    }
+
+    .navegacao-painel,
+    .painel.menu-recolhido .navegacao-painel {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 7px;
+        width: 100%;
+        min-height: 0;
+        padding: 12px 0 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: thin;
+    }
+
+    .titulo-menu,
+    .painel.menu-recolhido .titulo-menu,
+    .rodape-menu,
+    .painel.menu-recolhido .rodape-menu {
+        display: none;
+    }
+
+    .item-menu,
+    .painel.menu-recolhido .item-menu {
+        display: inline-flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        gap: 7px;
+        width: auto;
+        min-height: 39px;
+        padding: 0 11px;
+        font-size: 12px;
+    }
+
+    .item-menu > span:first-child,
+    .painel.menu-recolhido .item-menu > span:first-child {
+        flex: 0 0 auto;
+        font-size: 15px;
+    }
+
+    .item-menu > span:nth-child(2),
+    .painel.menu-recolhido .item-menu > span:nth-child(2) {
+        display: inline;
+    }
+
+    .item-menu.ativo {
+        box-shadow: inset 0 -3px var(--cor-principal);
+    }
+
+    .navegacao-painel form {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .conteudo-painel,
+    .painel.menu-recolhido .conteudo-painel {
+        flex: 1 0 auto;
+        width: 100%;
+        height: auto;
+        min-height: calc(100dvh - 100px);
+        padding: 24px 20px;
+        overflow: visible;
+    }
+
+    .painel-inferior {
+        grid-template-columns: 1fr;
+        overflow: visible;
+    }
+
+    .painel-bloco {
+        min-height: 250px;
+    }
+
+    .gerenciamento-mesas,
+    .secao-mesas {
+        flex: 0 0 auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .grade-mesas {
+        flex: 0 0 auto;
+        max-height: 460px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-pedidos {
+        max-height: 480px;
+    }
+
+    .relatorios-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body:has(.relatorios-filtros) .conteudo-painel {
+        height: auto;
+        min-height: calc(100dvh - 100px);
+        overflow: visible;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .conteudo-painel {
+        gap: 16px;
+        padding: 20px 14px 26px;
+    }
+
+    .cabecalho-painel {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cabecalho-painel h1 {
+        font-size: 23px;
+        letter-spacing: -.5px;
+        overflow-wrap: anywhere;
+    }
+
+    .cabecalho-painel p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .cabecalho-data {
+        align-items: flex-start;
+    }
+
+    .cabecalho-data strong {
+        font-size: 15px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .indicador-card {
+        min-height: 105px;
+        padding: 12px;
+    }
+
+    .indicador-topo {
+        align-items: flex-start;
+        font-size: 10px;
+    }
+
+    .indicador-icone {
+        width: 29px;
+        height: 29px;
+        border-radius: 8px;
+        font-size: 11px;
+    }
+
+    .indicador-card > strong {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    .indicador-card > small {
+        font-size: 9px;
+    }
+
+    .painel-bloco {
+        min-height: 220px;
+        padding: 16px;
+    }
+
+    .bloco-cabecalho {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .bloco-cabecalho h2 {
+        font-size: 15px;
+    }
+
+    .bloco-etiqueta {
+        font-size: 8px;
+    }
+
+    .acao-rapida {
+        min-height: 60px;
+    }
+
+    .rodape-painel {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 5px;
+    }
+
+    /* Resumo das mesas */
+    .resumo-mesas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .resumo-mesa-card,
+    .cartao-resumo {
+        min-height: 85px;
+        padding: 13px;
+    }
+
+    .resumo-mesa-card span,
+    .cartao-resumo span {
+        font-size: 10px;
+    }
+
+    .resumo-mesa-card strong,
+    .cartao-resumo strong {
+        font-size: 23px;
+    }
+
+    /* Áreas de gerenciamento */
+    .gerenciamento-mesas,
+    .secao-mesas {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .titulo-secao-mesas,
+    .titulo-secao {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .titulo-secao-mesas h2,
+    .titulo-secao h2 {
+        font-size: 15px;
+    }
+
+    .formulario-mesa {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .botao-adicionar-mesa,
+    .secao-mesas .formulario-mesa > .botao-principal {
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .acoes-formulario {
+        flex-wrap: wrap;
+        grid-column: auto;
+    }
+
+    .acoes-formulario > * {
+        flex: 1 1 100%;
+    }
+
+    .acoes-formulario .botao-editar {
+        width: 100%;
+    }
+
+    .grade-mesas {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        max-height: 520px;
+        padding-right: 3px;
+    }
+
+    .mesa-card,
+    .cartao-mesa {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .mesa-card-centro {
+        min-height: 75px;
+    }
+
+    .mesa-card-acoes,
+    .acoes-mesa {
+        gap: 6px;
+    }
+
+    .mesa-card-acoes button,
+    .mesa-card-acoes a,
+    .acoes-mesa button,
+    .acoes-mesa a,
+    .botao-editar-mesa,
+    .botao-excluir-mesa,
+    .botao-editar,
+    .botao-status,
+    .botao-excluir {
+        min-height: 35px;
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    .formulario-status {
+        flex-wrap: wrap;
+    }
+
+    .formulario-status select,
+    .acoes-mesa select {
+        min-height: 36px;
+    }
+
+    .formulario-status button {
+        min-height: 36px;
+    }
+
+    /* Pedidos */
+    .lista-pedidos {
+        gap: 10px;
+        max-height: 560px;
+        margin-top: 12px;
+        padding-right: 3px;
+    }
+
+    .cartao-pedido {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .pedido-informacoes {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .pedido-detalhes {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .pedido-acoes,
+    .pedido-acoes-detalhes {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .pedido-acoes form,
+    .pedido-acoes-detalhes form {
+        flex: 1 1 auto;
+    }
+
+    .pedido-acoes button,
+    .pedido-acoes a,
+    .pedido-acoes-detalhes button,
+    .pedido-acoes-detalhes a {
+        max-width: 100%;
+    }
+
+    .resumo-pedido-total {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .resumo-pedido-total span {
+        font-size: 12px;
+    }
+
+    .resumo-pedido-total strong {
+        font-size: 19px;
+    }
+
+    .item-produto-pedido {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 13px;
+    }
+
+    #formularioPedido > .botao-principal {
+        width: 100%;
+    }
+
+    /* Relatórios */
+    .relatorios-filtros {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+        margin: 10px 0 15px;
+    }
+
+    .relatorios-filtros select {
+        width: 100%;
+    }
+
+    .relatorios-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .relatorios-indicadores .indicador-card {
+        min-height: 105px;
+        padding: 12px;
+    }
+
+    .relatorios-indicadores .indicador-card > strong {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .relatorios-conteudo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .relatorios-conteudo .painel-bloco {
+        min-height: 0;
+        padding: 14px;
+    }
+
+    .relatorios-conteudo .bloco-cabecalho {
+        margin-bottom: 12px;
+    }
+
+    .historico-item,
+    .relatorio-produto {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .historico-item span,
+    .historico-item strong {
+        font-size: 11px;
+    }
+
+    .relatorio-produto > div strong {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Mensagens */
+    .mensagem-sistema,
+    .mensagem,
+    .mensagem-erro,
+    .mensagem-sucesso {
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Autenticação */
+    .autenticacao {
+        display: block;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+
+    .autenticacao-conteudo {
+        width: 100%;
+        max-width: 480px;
+        min-height: 100dvh;
+        padding: 30px 22px;
+    }
+
+    .autenticacao .logo {
+        margin-bottom: 48px;
+        font-size: 28px;
+    }
+
+    .autenticacao-titulo {
+        margin-bottom: 25px;
+    }
+
+    .autenticacao-titulo h1 {
+        font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .autenticacao-titulo p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .formulario-autenticacao {
+        gap: 17px;
+    }
+
+    .formulario-autenticacao .campo input {
+        height: 47px;
+    }
+
+    .botao-autenticacao {
+        height: 47px;
+    }
+
+    .autenticacao-alternativa {
+        line-height: 1.7;
+    }
+
+    /* Login/cadastro com estrutura alternativa */
+    .pagina-autenticacao,
+    .container-autenticacao {
+        min-height: 100dvh;
+        height: auto;
+        padding: 18px;
+        overflow: visible;
+    }
+
+    .cartao-autenticacao,
+    .formulario-autenticacao {
+        max-width: 100%;
+        padding: 25px 20px;
+    }
+}
+
+/* Celulares estreitos */
+@media (max-width: 380px) {
+    .conteudo-painel {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .menu-lateral,
+    .painel.menu-recolhido .menu-lateral {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .navegacao-painel {
+        gap: 5px;
+    }
+
+    .item-menu {
+        min-height: 36px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .indicador-card > strong {
+        font-size: 19px;
+    }
+
+    .resumo-mesa-card,
+    .cartao-resumo {
+        padding: 11px;
+    }
+
+    .autenticacao-conteudo {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+}
+
+/* Evita que tabelas, gráficos e campos alarguem a página */
+@media (max-width: 800px) {
+    .conteudo-painel,
+    .painel-bloco,
+    .gerenciamento-mesas,
+    .secao-mesas,
+    .relatorios-conteudo,
+    .relatorios-conteudo .painel-bloco {
+        min-width: 0;
+    }
+
+    canvas {
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+
+    .campo,
+    .campo-formulario {
+        min-width: 0;
+    }
+}
+
+/* A home já possui suas próprias regras responsivas no estilo.css.
+   Este arquivo não altera o layout da landing page. */

@@ -1,0 +1,96 @@
+
+<div class="painel">
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">OPERAÇÃO</span>
+                <h1>Detalhes do pedido</h1>
+                <p>Confira os produtos e valores registrados.</p>
+            </div>
+
+            <a href="/pedidos" class="botao-editar">
+                Voltar aos pedidos
+            </a>
+        </header>
+
+        <section class="secao-mesas">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Mesa {{pedido.numeroMesa}}</h2>
+                    <p>
+                        Pedido registrado em:
+                        {{pedido.criadoEm}}
+                    </p>
+                </div>
+
+                <span class="status-pedido status-{{pedido.status}}">
+                    {{#if (eq pedido.status "aberto")}}
+                        Em aberto
+                    {{else if (eq pedido.status "finalizado")}}
+                        Finalizado
+                    {{else}}
+                        Cancelado
+                    {{/if}}
+                </span>
+            </div>
+
+            <div class="lista-pedidos">
+                {{#each pedido.itens}}
+                    <article class="cartao-pedido">
+                        <div class="pedido-informacoes">
+                            <div class="pedido-identificacao">
+                                <strong>{{this.nomeProduto}}</strong>
+                                <span>{{this.quantidade}} unidade(s)</span>
+                            </div>
+
+                            <div class="pedido-detalhes">
+                                <span>
+                                    R$ {{this.precoUnitario}} por unidade
+                                </span>
+                                <strong>R$ {{this.subtotal}}</strong>
+                            </div>
+                        </div>
+                    </article>
+                {{/each}}
+            </div>
+
+            <div class="resumo-pedido-total">
+                <span>Total do pedido</span>
+                <strong>R$ {{pedido.valorTotal}}</strong>
+            </div>
+
+            {{#if (eq pedido.status "aberto")}}
+                <div class="pedido-acoes-detalhes">
+                    <form
+                        action="/pedidos/finalizar/{{pedido._id}}"
+                        method="POST"
+                        onsubmit="return confirm('Deseja finalizar este pedido?')"
+                    >
+                        <button type="submit" class="botao-status">
+                            Finalizar pedido
+                        </button>
+                    </form>
+
+                    <form
+                        action="/pedidos/cancelar/{{pedido._id}}"
+                        method="POST"
+                        onsubmit="return confirm('Deseja cancelar este pedido?')"
+                    >
+                        <button type="submit" class="botao-excluir">
+                            Cancelar pedido
+                        </button>
+                    </form>
+                </div>
+            {{/if}}
+        </section>
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Gestão inteligente. Operação simplificada.</span>
+        </footer>
+    </main>
+</div>
+
+<script src="/js/painel.js"></script>

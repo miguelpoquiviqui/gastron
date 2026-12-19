@@ -1,0 +1,31 @@
+{
+  "name": "gastron",
+  "version": "1.0.0",
+  "description": "Sistema de gestão para restaurantes",
+  "main": "dist/servidor.js",
+  "scripts": {
+    "dev": "tsx watch servidor.ts",
+    "build": "tsc",
+    "start": "node dist/servidor.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-handlebars": "^9.0.0",
+    "express-session": "^1.19.0",
+    "mongoose": "^8.12.1",
+    "resend": "^6.49.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

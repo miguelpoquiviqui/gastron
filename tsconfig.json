@@ -1,0 +1,27 @@
+
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "rootDir": ".",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "*.ts",
+    "configuracoes/**/*.ts",
+    "controladores/**/*.ts",
+    "modelos/**/*.ts",
+    "rotas/**/*.ts",
+    "servicos/**/*.ts",
+    "tipos/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

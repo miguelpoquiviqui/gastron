@@ -1,0 +1,145 @@
+
+<div class="painel">
+    {{> menu-lateral}}
+
+    <main class="conteudo-painel">
+        <header class="cabecalho-painel">
+            <div>
+                <span class="cabecalho-etiqueta">OPERAÇÃO</span>
+                <h1>Pedidos</h1>
+                <p>Acompanhe e gerencie os pedidos do restaurante.</p>
+            </div>
+
+            <a href="/pedidos/novo" class="botao-principal">
+                + Novo pedido
+            </a>
+        </header>
+
+        <section class="resumo-mesas">
+            <article class="cartao-resumo">
+                <span>Total de pedidos</span>
+                <strong>{{quantidadePedidos}}</strong>
+            </article>
+
+            <article class="cartao-resumo">
+                <span>Em aberto</span>
+                <strong>{{quantidadeAbertos}}</strong>
+            </article>
+
+            <article class="cartao-resumo">
+                <span>Finalizados</span>
+                <strong>{{quantidadeFinalizados}}</strong>
+            </article>
+
+            <article class="cartao-resumo">
+                <span>Cancelados</span>
+                <strong>{{quantidadeCancelados}}</strong>
+            </article>
+        </section>
+
+        <section class="secao-mesas">
+            <div class="titulo-secao">
+                <div>
+                    <h2>Todos os pedidos</h2>
+                    <p>Histórico e situação dos pedidos registrados.</p>
+                </div>
+            </div>
+
+            {{#if pedidos.length}}
+                <div class="lista-pedidos">
+                    {{#each pedidos}}
+                        <article class="cartao-pedido">
+                            <div class="pedido-informacoes">
+                                <div class="pedido-identificacao">
+                                    <span class="pedido-numero">
+                                        Mesa {{this.numeroMesa}}
+                                    </span>
+
+                                    <span class="status-pedido status-{{this.status}}">
+                                        {{#if (eq this.status "aberto")}}
+                                            Em aberto
+                                        {{else if (eq this.status "finalizado")}}
+                                            Finalizado
+                                        {{else}}
+                                            Cancelado
+                                        {{/if}}
+                                    </span>
+                                </div>
+
+                                <div class="pedido-detalhes">
+                                    <span>{{this.itens.length}} itens</span>
+                                    <strong>R$ {{this.valorTotal}}</strong>
+                                </div>
+                            </div>
+
+                            <div class="itens-pedido">
+                                <strong>Produtos solicitados</strong>
+
+                                {{#each this.itens}}
+                                    <div class="item-pedido">
+                                        <div>
+                                            <span>{{this.nomeProduto}}</span>
+                                            <small>
+                                                {{this.quantidade}} unidade(s) ×
+                                                R$ {{this.precoUnitario}}
+                                            </small>
+                                        </div>
+
+                                        <strong>
+                                            R$ {{this.subtotal}}
+                                        </strong>
+                                    </div>
+                                {{/each}}
+                            </div>
+
+                            <div class="pedido-acoes">
+                                <a
+                                    href="/pedidos/detalhes/{{this._id}}"
+                                    class="botao-editar"
+                                >
+                                    Detalhes
+                                </a>
+
+                                {{#if (eq this.status "aberto")}}
+                                    <form
+                                        action="/pedidos/finalizar/{{this._id}}"
+                                        method="POST"
+                                    >
+                                        <button type="submit" class="botao-status">
+                                            Finalizar
+                                        </button>
+                                    </form>
+
+                                    <form
+                                        action="/pedidos/cancelar/{{this._id}}"
+                                        method="POST"
+                                    >
+                                        <button type="submit" class="botao-excluir">
+                                            Cancelar
+                                        </button>
+                                    </form>
+                                {{/if}}
+                            </div>
+                        </article>
+                    {{/each}}
+                </div>
+            {{else}}
+                <div class="estado-vazio">
+                    <h3>Nenhum pedido registrado</h3>
+                    <p>Quando você cadastrar um pedido, ele aparecerá aqui.</p>
+
+                    <a href="/pedidos/novo" class="botao-principal">
+                        Criar primeiro pedido
+                    </a>
+                </div>
+            {{/if}}
+        </section>
+
+        <footer class="rodape-painel">
+            <span><p> Este é um projeto desenvolvido para fins de demonstração. Seu uso para o gerenciamento de restaurantes depende de autorização prévia do criador. Gostou da proposta? Entre em contato com o criador e desenvolvemos um sistema completo e personalizado para o seu negócio.</p></span>
+            <span>Desenvolvido por Miguel Poquiviqui</span>
+        </footer>
+    </main>
+</div>
+
+<script src="/js/painel.js"></script>
