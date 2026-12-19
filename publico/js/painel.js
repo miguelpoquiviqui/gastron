@@ -60,8 +60,8 @@ if (canvasGrafico && typeof Chart !== "undefined") {
                     },
 
                     options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
+                    responsive: true,
+                    maintainAspectRatio: false,
 
                         plugins: {
                             legend: {

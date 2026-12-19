@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import Mesa from "../modelos/mesa";
 import Pedido from "../modelos/pedido";
 import Venda from "../modelos/venda";
+import Usuario from "../modelos/usuario";
 
 export async function mostrarPainel(
     requisicao: Request,
@@ -170,15 +171,35 @@ export async function obterDadosGrafico(
 
         const dataHoje = `${ano}-${mes}-${dia}`;
 
-        // Gera os últimos 30 dias
-        const datas: string[] = [];
-        const dataBase = new Date(`${dataHoje}T00:00:00Z`);
+// Busca a data de criação da conta
+const usuario = await Usuario.findById(usuarioId).select("criadoEm").lean();
 
-        for (let i = 29; i >= 0; i--) {
-            const data = new Date(dataBase);
-            data.setUTCDate(data.getUTCDate() - i);
-            datas.push(data.toISOString().slice(0, 10));
-        }
+if (!usuario) {
+    throw new Error("Usuário não encontrado.");
+}
+
+// Define o primeiro dia do gráfico
+const dataCriacao = new Date(usuario.criadoEm);
+
+const dataInicio = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+}).format(dataCriacao);
+
+// Gera os dias desde a criação da conta até hoje
+const datas: string[] = [];
+const dataBase = new Date(`${dataHoje}T00:00:00Z`);
+const dataInicial = new Date(`${dataInicio}T00:00:00Z`);
+
+for (
+    let data = new Date(dataInicial);
+    data <= dataBase;
+    data.setUTCDate(data.getUTCDate() + 1)
+) {
+    datas.push(data.toISOString().slice(0, 10));
+}
 
         // Define o período no horário de Brasília
         const inicio = new Date(`${datas[0]}T00:00:00-03:00`);
